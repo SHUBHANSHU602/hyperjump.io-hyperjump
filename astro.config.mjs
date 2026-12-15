@@ -12,6 +12,7 @@ import pluginReporter from "./plugins/expressive-code-reporter.js";
 import pluginLabels from "./plugins/expressive-code-labels.js";
 import { topics, topicPages } from "./sidebar.js";
 import { redirects } from "./redirects.js";
+import redirectValidator from "./plugins/validate-redirects.js";
 
 export default defineConfig({
   site: "https://hyperjump.io",
@@ -20,6 +21,7 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [siteLinks, versionMarkers, lintMessages] })
   },
   integrations: [
+    redirectValidator(redirects),
     starlight({
       title: "Hyperjump",
       components: { SiteTitle: "./src/components/SiteTitle.astro" },

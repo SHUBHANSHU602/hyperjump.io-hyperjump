@@ -38,5 +38,7 @@ that doesn't exist. The repos change independently, so a page renamed in one
 breaks links in another without anyone noticing. The site build is the one
 place all three are put together, so it's where those are caught.
 
-It doesn't check where a redirect in `redirects.js` goes, either. A
-redirect to a page that's later moved again has to be updated by hand.
+The redirect validator checks destinations in `redirects.js` after the
+site is built. Missing destinations and redirect cycles fail the build.
+A destination in a package whose documentation isn't available yet
+produces a warning instead.
